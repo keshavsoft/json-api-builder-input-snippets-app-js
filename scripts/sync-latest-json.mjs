@@ -20,9 +20,9 @@ function getHighestVersionDir(directory) {
 
 const latestVersion = getHighestVersionDir(srcDir);
 const entryFile = path.join(srcDir, latestVersion, "index.js");
-const { default: templates } = await import(pathToFileURL(entryFile).href);
+const { default: snippets } = await import(pathToFileURL(entryFile).href);
 
-const jsonText = `${JSON.stringify(templates, null, 2)}\n`;
+const jsonText = `${JSON.stringify(snippets, null, 2)}\n`;
 
 const targetVersionDir = path.join(docsJsonDir, latestVersion);
 if (fs.existsSync(targetVersionDir)) {
@@ -30,6 +30,6 @@ if (fs.existsSync(targetVersionDir)) {
 }
 fs.mkdirSync(targetVersionDir, { recursive: true });
 
-fs.writeFileSync(path.join(targetVersionDir, "templates.json"), jsonText, "utf8");
-fs.writeFileSync(path.join(docsJsonDir, "templates.json"), jsonText, "utf8");
-console.log(`Exported ${latestVersion} JSON bundle to docs/json/${latestVersion}/templates.json and docs/json/templates.json`);
+fs.writeFileSync(path.join(targetVersionDir, "snippets.json"), jsonText, "utf8");
+fs.writeFileSync(path.join(docsJsonDir, "snippets.json"), jsonText, "utf8");
+console.log(`Exported ${latestVersion} JSON bundle to docs/json/${latestVersion}/snippets.json and docs/json/snippets.json`);

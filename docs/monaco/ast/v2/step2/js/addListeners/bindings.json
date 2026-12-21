@@ -1,0 +1,22 @@
+[
+  {
+    "event": "click",
+    "selector": ".flavor-btn",
+    "action": "selectFlavorAction"
+  },
+  {
+    "event": "change",
+    "selector": "#snippetSelectId",
+    "action": "selectSnippetAction"
+  },
+  {
+    "event": "click",
+    "selector": "#buildJsButtonId",
+    "action": "buildJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyJsButtonId",
+    "action": "copyJsAction"
+  }
+]
