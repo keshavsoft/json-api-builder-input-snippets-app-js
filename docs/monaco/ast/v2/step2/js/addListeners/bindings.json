@@ -1,13 +1,13 @@
 [
   {
-    "event": "click",
-    "selector": ".flavor-btn",
-    "action": "selectFlavorAction"
+    "event": "input",
+    "selector": "#folderNameInputId",
+    "action": "changeFolderAction"
   },
   {
     "event": "change",
-    "selector": "#snippetSelectId",
-    "action": "selectSnippetAction"
+    "selector": "#fileNameSelectId",
+    "action": "changeFileAction"
   },
   {
     "event": "click",

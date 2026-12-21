@@ -28,10 +28,13 @@
             <div class="col-6 d-flex min-h-0">
                 <div class="editor-card">
                     <div class="editor-controls">
-                        <label class="col-form-label">Base</label>
-                        <div id="flavorNavId" class="flavor-nav" role="group" aria-label="app.js base flavors"></div>
-                        <label for="snippetSelectId" class="col-form-label ms-2">Snippet</label>
-                        <select id="snippetSelectId" class="form-select form-select-sm w-auto" aria-label="Snippet to hook"></select>
+                        <label for="folderNameInputId" class="col-form-label">Folder</label>
+                        <input id="folderNameInputId" type="text" class="form-control form-control-sm" style="width: 110px;" value="api" placeholder="api" aria-label="Folder name">
+                        <label for="fileNameSelectId" class="col-form-label ms-2">File</label>
+                        <select id="fileNameSelectId" class="form-select form-select-sm w-auto" aria-label="File name">
+                            <option value="routes" selected>routes.js</option>
+                            <option value="endpoints">endPoints.js</option>
+                        </select>
                         <button id="buildJsButtonId" class="btn btn-primary btn-sm text-nowrap ms-auto" type="button">hook js</button>
                     </div>
                     <div id="leftEditorId" class="editor-host" aria-label="Input app.js JavaScript editor"></div>
@@ -57,7 +60,7 @@
             <a href="../index.html" class="studio-footer-link">&larr; Monaco v1</a>
             <div class="studio-footer-source">
                 <span id="srcVersionId" class="studio-footer-version">src: v1</span>
-                <a id="sourceStatusId" class="studio-footer-url" href="https://keshavsoft.github.io/json-api-builder-input-templates-app-js/json/v1/templates.json" target="_blank" rel="noopener noreferrer">https://keshavsoft.github.io/json-api-builder-input-templates-app-js/json/v1/templates.json</a>
+                <a id="sourceStatusId" class="studio-footer-url" href="https://keshavsoft.github.io/json-api-builder-input-snippets-app-js/json/v1/snippets.json" target="_blank" rel="noopener noreferrer">https://keshavsoft.github.io/json-api-builder-input-snippets-app-js/json/v1/snippets.json</a>
             </div>
         </footer>
     </main>
