@@ -123,7 +123,7 @@ export const actions = {
             const jsCode = printWithLayout(ast, layout);
             editors.right.setLanguage("javascript");
             editors.right.setValue(jsCode);
-            const payload = { type: "app-js", js: jsCode, flavor: state.activeFlavor };
+            const payload = { type: "app-js", ast, layout, js: jsCode, flavor: state.activeFlavor };
             localStorage.setItem("ks-app-js-v2", JSON.stringify(payload));
             channel.postMessage(payload);
             document.getElementById("selectedKeyId").textContent = `${state.groupLabel} · ${state.activeFlavor} → js`;

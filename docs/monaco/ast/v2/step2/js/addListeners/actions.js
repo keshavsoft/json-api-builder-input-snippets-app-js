@@ -1,18 +1,17 @@
-import { parse } from "https://cdn.jsdelivr.net/npm/acorn@8.14.1/+esm";
 import printWithLayout from "../printWithLayout.js";
 
 let context = {};
 
 const countLines = (text) => (text === "" ? 0 : text.split(/\r?\n/).length);
 
-const updateLeftFooter = (status = "valid JS") => {
-    const { editors } = context;
+const updateLeftFooter = (status = "from Step 1") => {
+    const { editors, state } = context;
     const footerEl = document.getElementById("leftEditorFooterId");
     if (!footerEl || !editors?.left) return;
     const text = editors.left.getValue();
-    const isOk = status === "valid JS";
+    const isOk = Boolean(state.ast);
     const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
-    footerEl.innerHTML = `<span>Input app.js</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines · ${text.length} chars</span><span class="${statusClass}">${status}</span></span>`;
+    footerEl.innerHTML = `<span>Step 1 app.js (${state.flavor})</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines · ${text.length} chars</span><span class="${statusClass}">${status}</span></span>`;
 };
 
 const updateRightFooter = (jsText, statusText) => {
@@ -40,7 +39,7 @@ const replacePlaceholders = (node, replacements) => {
     return JSON.parse(updated);
 };
 
-const hookFolderAndFile = (ast, leftJs, state) => {
+const hookFolderAndFile = (baseAst, baseLayout, state) => {
     const target = state.fileName; // "routes" or "endpoints"
     const folder = (state.folderName || "api").trim() || "api";
     const fileExtName = target === "endpoints" ? "endPoints.js" : "routes.js";
@@ -49,9 +48,7 @@ const hookFolderAndFile = (ast, leftJs, state) => {
     const importPath = `./${folder}/${fileExtName}`;
     const routePath = `/${folder}`;
 
-    const hasInput = /\bconst\s+input\b/.test(leftJs);
-    const flavor = hasInput ? "sendInput" : "simple";
-
+    const flavor = state.flavor === "sendInput" ? "sendInput" : "simple";
     const targetGroup = state.snippets?.[target] ?? {};
     const importAst = targetGroup.import?.[flavor] ?? targetGroup.import?.sendInput ?? targetGroup.import?.simple;
     const consumeAst = targetGroup.consume?.[flavor] ?? targetGroup.consume?.sendInput ?? targetGroup.consume?.simple;
@@ -62,7 +59,8 @@ const hookFolderAndFile = (ast, leftJs, state) => {
         __ROUTE_PATH__: routePath
     };
 
-    const body = [...(ast.body ?? [])];
+    const body = [...(baseAst.body ?? [])];
+    const blankLinesBefore = [...(baseLayout?.blankLinesBefore ?? body.map(() => 0))];
 
     if (importAst) {
         const resolvedImport = replacePlaceholders(importAst, replacements);
@@ -72,6 +70,7 @@ const hookFolderAndFile = (ast, leftJs, state) => {
             if (body[i].type === "ImportDeclaration") lastImportIdx = i;
         }
         body.splice(lastImportIdx + 1, 0, ...importStmts);
+        blankLinesBefore.splice(lastImportIdx + 1, 0, ...importStmts.map(() => 0));
     }
 
     if (consumeAst) {
@@ -85,9 +84,13 @@ const hookFolderAndFile = (ast, leftJs, state) => {
         );
         if (insertIdx === -1) insertIdx = body.length;
         body.splice(insertIdx, 0, ...consumeStmts);
+        blankLinesBefore.splice(insertIdx, 0, ...consumeStmts.map((_, idx) => (idx === 0 ? 1 : 0)));
     }
 
-    return { ...ast, body };
+    return {
+        hookedAst: { ...baseAst, body },
+        hookedLayout: { ...baseLayout, blankLinesBefore }
+    };
 };
 
 const copyWithFeedback = async (text, targetEl) => {
@@ -114,24 +117,29 @@ export const actions = {
 
     buildJsAction: () => {
         const { editors, state } = context;
-        const leftJs = editors.left.getValue();
+        if (!state.ast) {
+            setStatus("no AST", "warning");
+            editors.right.setValue("// Build app.js in Step 1 first.");
+            updateLeftFooter("waiting for Step 1");
+            updateRightFooter("", "waiting");
+            return;
+        }
 
         try {
-            const ast = parse(leftJs, { ecmaVersion: "latest", sourceType: "module" });
-            const hookedAst = hookFolderAndFile(ast, leftJs, state);
-            const jsCode = printWithLayout(hookedAst, {});
+            const { hookedAst, hookedLayout } = hookFolderAndFile(state.ast, state.layout, state);
+            const jsCode = printWithLayout(hookedAst, hookedLayout);
             editors.right.setLanguage("javascript");
             editors.right.setValue(jsCode);
             const fileLabel = state.fileName === "endpoints" ? "endPoints.js" : "routes.js";
             document.getElementById("selectedKeyId").textContent = `${state.groupLabel} + ./${state.folderName}/${fileLabel}`;
             setStatus(`${countLines(jsCode)} lines`, "success");
-            updateLeftFooter("valid JS");
+            updateLeftFooter("AST + Layout from Step 1");
             updateRightFooter(jsCode, "hooked");
         } catch (err) {
-            setStatus("parse error", "danger");
+            setStatus("error", "danger");
             const errorText = `// Error hooking snippet:\n// ${err.message}`;
             editors.right.setValue(errorText);
-            updateLeftFooter("invalid JS");
+            updateLeftFooter("error");
             updateRightFooter(errorText, "error");
         }
     },

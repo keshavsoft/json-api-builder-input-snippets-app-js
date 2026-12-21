@@ -4,28 +4,27 @@ import actions from "./addListeners/actions.js";
 
 import snippetsJson from "https://keshavsoft.github.io/json-api-builder-input-snippets-app-js/json/v1/snippets.json" with { type: "json" };
 
-const DEFAULT_APP_JS = `import { Hono } from "hono";
-
-const app = new Hono();
-
-export default app;
-`;
-
 const createState = () => ({
     folderName: "api",
     fileName: "routes",
     groupLabel: "app.js",
+    ast: null,
+    layout: {},
+    flavor: "simple",
     snippets: snippetsJson
 });
 
 const start = async () => {
     const state = createState();
-    let initialText = DEFAULT_APP_JS;
+    let initialText = "// Build app.js in Step 1 first";
 
     try {
         const saved = JSON.parse(localStorage.getItem("ks-app-js-v2") || "null");
-        if (saved?.js) {
-            initialText = saved.js;
+        if (saved?.ast) {
+            state.ast = saved.ast;
+            state.layout = saved.layout ?? {};
+            state.flavor = saved.flavor ?? "simple";
+            initialText = saved.js ?? initialText;
         }
     } catch {
         // ignore storage errors
@@ -37,9 +36,12 @@ const start = async () => {
 
     const channel = new BroadcastChannel("ks-app-js-v2");
     channel.onmessage = (event) => {
-        const { type, js } = event.data ?? {};
-        if (type !== "app-js" || !js) return;
-        editorInstances.left.setValue(js);
+        const { type, ast, layout, js, flavor } = event.data ?? {};
+        if (type !== "app-js" || !ast) return;
+        state.ast = ast;
+        state.layout = layout ?? {};
+        state.flavor = flavor ?? "simple";
+        if (js) editorInstances.left.setValue(js);
         actions.buildJsAction();
     };
 };
