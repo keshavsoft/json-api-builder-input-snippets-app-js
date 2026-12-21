@@ -127,12 +127,10 @@ export const actions = {
 
     changeFolderAction: (_event, matchElement) => {
         context.state.folderName = matchElement.value;
-        actions.buildJsAction();
     },
 
     changeFileAction: (_event, matchElement) => {
         context.state.fileName = matchElement.value;
-        actions.buildJsAction();
     },
 
     buildJsAction: () => {

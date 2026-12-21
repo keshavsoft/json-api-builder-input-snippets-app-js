@@ -32,7 +32,6 @@ const start = async () => {
 
     const editorInstances = await editors(initialText);
     addListeners({ editors: editorInstances, state });
-    actions.buildJsAction();
 
     const channel = new BroadcastChannel("ks-app-js-v2");
     channel.onmessage = (event) => {
@@ -42,7 +41,6 @@ const start = async () => {
         state.layout = layout ?? {};
         state.flavor = flavor ?? "simple";
         if (js) editorInstances.left.setValue(js);
-        actions.buildJsAction();
     };
 };
 
