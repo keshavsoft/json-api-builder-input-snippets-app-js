@@ -4,30 +4,27 @@ let context = {};
 
 const countLines = (text) => (text === "" ? 0 : text.split(/\r?\n/).length);
 
-const updateLeftFooter = (status = "from Step 1") => {
-    const { editors, state } = context;
-    const footerEl = document.getElementById("leftEditorFooterId");
-    if (!footerEl || !editors?.left) return;
-    const text = editors.left.getValue();
-    const isOk = Boolean(state.ast);
-    const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
-    footerEl.innerHTML = `<span>Step 1 app.js (${state.flavor})</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines · ${text.length} chars</span><span class="${statusClass}">${status}</span></span>`;
-};
-
-const updateRightFooter = (jsText, statusText) => {
-    const { state } = context;
-    const footerEl = document.getElementById("rightEditorFooterId");
-    if (!footerEl) return;
-    const isOk = statusText === "hooked";
-    const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
-    const fileLabel = state.fileName === "endpoints" ? "endPoints.js" : "routes.js";
-    footerEl.innerHTML = `<span>Hooked ${state.groupLabel} · ./${state.folderName}/${fileLabel}</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(jsText)} lines · ${jsText.length} chars</span><span class="${statusClass}">${statusText}</span></span>`;
-};
-
 const setStatus = (text, tone = "light") => {
     const badge = document.getElementById("statusBadgeId");
+    if (!badge) return;
     badge.textContent = text;
     badge.className = `badge rounded-pill border match-count-badge text-bg-${tone}`;
+};
+
+const updateRightAstFooter = (text, statusText) => {
+    const footerEl = document.getElementById("rightAstFooterId");
+    if (!footerEl) return;
+    const isOk = statusText === "hooked" || statusText === "ready";
+    const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
+    footerEl.innerHTML = `<span>Working AST (single source of truth)</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines</span><span class="${statusClass}">${statusText}</span></span>`;
+};
+
+const updateRightJsFooter = (text, statusText) => {
+    const footerEl = document.getElementById("rightJsFooterId");
+    if (!footerEl) return;
+    const isOk = statusText === "built";
+    const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
+    footerEl.innerHTML = `<span>Rendered JS</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines</span><span class="${statusClass}">${statusText}</span></span>`;
 };
 
 const replacePlaceholders = (node, replacements) => {
@@ -83,7 +80,6 @@ const hookFolderAndFile = (baseAst, baseLayout, state) => {
 
     const body = [...(baseAst.body ?? [])];
     const blankLinesBefore = [...(baseLayout?.blankLinesBefore ?? body.map(() => 0))];
-
     const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
 
     // Insert consume first (higher index), then import (lower index), so indices never shift.
@@ -133,37 +129,40 @@ export const actions = {
         context.state.fileName = matchElement.value;
     },
 
-    buildJsAction: () => {
+    hookJsAction: () => {
         const { editors, state } = context;
-        if (!state.ast) {
-            setStatus("no AST", "warning");
-            editors.right.setValue("// Build app.js in Step 1 first.");
-            updateLeftFooter("waiting for Step 1");
-            updateRightFooter("", "waiting");
-            return;
-        }
-
         try {
-            const { hookedAst, hookedLayout } = hookFolderAndFile(state.ast, state.layout, state);
-            const jsCode = printWithLayout(hookedAst, hookedLayout);
-            editors.right.setLanguage("javascript");
-            editors.right.setValue(jsCode);
+            const currentAst = JSON.parse(editors.rightAst.getValue());
+            const { hookedAst, hookedLayout } = hookFolderAndFile(currentAst, state.rightLayout, state);
+            state.rightAst = hookedAst;
+            state.rightLayout = hookedLayout;
+            const astText = JSON.stringify(hookedAst, null, 2);
+            editors.rightAst.setValue(astText);
             const fileLabel = state.fileName === "endpoints" ? "endPoints.js" : "routes.js";
-            document.getElementById("selectedKeyId").textContent = `${state.groupLabel} + ./${state.folderName}/${fileLabel}`;
+            updateRightAstFooter(astText, "hooked");
+            document.getElementById("selectedKeyId").textContent = `Renderer · JS (pending: ./${state.folderName}/${fileLabel})`;
+        } catch (err) {
+            updateRightAstFooter(editors.rightAst.getValue(), `error: ${err.message}`);
+        }
+    },
+
+    generateRightJsAction: () => {
+        const { editors, state } = context;
+        try {
+            const currentAst = JSON.parse(editors.rightAst.getValue());
+            const jsCode = printWithLayout(currentAst, state.rightLayout ?? {});
+            editors.rightJs.setValue(jsCode);
             setStatus(`${countLines(jsCode)} lines`, "success");
-            updateLeftFooter("AST + Layout from Step 1");
-            updateRightFooter(jsCode, "hooked");
+            updateRightJsFooter(jsCode, "built");
         } catch (err) {
             setStatus("error", "danger");
-            const errorText = `// Error hooking snippet:\n// ${err.message}`;
-            editors.right.setValue(errorText);
-            updateLeftFooter("error");
-            updateRightFooter(errorText, "error");
+            editors.rightJs.setValue(`// Error generating JS:\n// ${err.message}`);
+            updateRightJsFooter("", "error");
         }
     },
 
     copyJsAction: (_event, matchElement) => {
-        copyWithFeedback(context.editors.right.getValue(), matchElement);
+        copyWithFeedback(context.editors.rightJs.getValue(), matchElement);
     }
 };
 

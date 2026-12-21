@@ -11,8 +11,13 @@
   },
   {
     "event": "click",
-    "selector": "#buildJsButtonId",
-    "action": "buildJsAction"
+    "selector": "#hookJsButtonId",
+    "action": "hookJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#generateRightJsButtonId",
+    "action": "generateRightJsAction"
   },
   {
     "event": "click",
