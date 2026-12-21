@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>app.js Builder (v2) | json-api-builder-input-snippets-app-js</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 1rem;
+        }
+        .step-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="../../../index.html">json-api-builder-input-snippets-app-js</a>
+            <div class="d-flex gap-3">
+                <a class="nav-link" href="https://github.com/keshavsoft/json-api-builder-input-snippets-app-js" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="nav-link" href="https://www.npmjs.com/package/json-api-builder-input-snippets-app-js" target="_blank" rel="noopener noreferrer">npm</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5 flex-grow-1">
+        <section class="hero-card p-4 p-md-5 mb-5 shadow-sm">
+            <span class="badge text-bg-primary mb-3">Monaco v2 · Two-Step Workflow</span>
+            <h1 class="display-6 fw-bold mb-3">Build &amp; Hook <code>app.js</code></h1>
+            <p class="lead text-light opacity-75 mb-4">
+                Creating a complete <code>app.js</code> happens in two stages: first generate the base application
+                entry point, then hook your route or endpoint modules into it using AST snippets.
+            </p>
+            <a href="./step1/" target="ks-app-js-step1" class="btn btn-primary btn-lg">Start at Step 1 &rarr;</a>
+        </section>
+
+        <section class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body d-flex flex-column">
+                        <div class="step-badge mb-2">Step 1 · Base Template</div>
+                        <h2 class="h4 card-title fw-bold">Generate Base <code>app.js</code></h2>
+                        <p class="card-text text-secondary flex-grow-1">
+                            Choose a base flavor (<code>simple</code> or <code>sendInput</code>), inspect or edit its
+                            ESTree AST and Layout JSON, and click <strong>build js</strong>. The generated
+                            <code>app.js</code> is automatically broadcast to Step 2.
+                        </p>
+                        <div class="mt-3">
+                            <a href="./step1/" target="ks-app-js-step1" class="btn btn-outline-primary">Open Step 1 &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body d-flex flex-column">
+                        <div class="step-badge mb-2">Step 2 · Snippet Hooking</div>
+                        <h2 class="h4 card-title fw-bold">Hook Routes &amp; Endpoints</h2>
+                        <p class="card-text text-secondary flex-grow-1">
+                            Reached from Step 1. Receives your generated <code>app.js</code>, lets you enter a
+                            <strong>Folder</strong> name (e.g. <code>api</code>) and pick a <strong>File</strong>
+                            (<code>routes.js</code> or <code>endPoints.js</code>), and hooks the matching
+                            <code>import</code> and <code>consume</code> snippets into the AST.
+                        </p>
+                        <div class="mt-3 text-muted small">
+                            Available via <strong>Step 2 &rarr;</strong> inside Step 1.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top bg-white py-3">
+        <div class="container d-flex justify-content-between align-items-center text-secondary small">
+            <a href="../index.html" class="text-decoration-none">&larr; Monaco AST</a>
+            <span>v2 · Two-Step app.js Builder</span>
+        </div>
+    </footer>
+</body>
+
+</html>
