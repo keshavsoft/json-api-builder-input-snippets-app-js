@@ -2,15 +2,6 @@ import { generate, baseGenerator } from "https://cdn.jsdelivr.net/npm/astring@1.
 
 const customGenerator = {
     ...baseGenerator,
-    ObjectPattern(node, state) {
-        state.write("{ ");
-        const { properties } = node;
-        for (let i = 0; i < properties.length; i++) {
-            if (i > 0) state.write(", ");
-            this[properties[i].type](properties[i], state);
-        }
-        state.write(" }");
-    },
     ImportDeclaration(node, state) {
         state.write("import ");
         const { specifiers, attributes } = node;

@@ -1,8 +1,18 @@
 [
   {
-    "event": "change",
-    "selector": "#snippetSelectId",
-    "action": "selectSnippetAction"
+    "event": "click",
+    "selector": ".flavor-btn",
+    "action": "selectFlavorAction"
+  },
+  {
+    "event": "click",
+    "selector": "#astTabButtonId",
+    "action": "showAstTabAction"
+  },
+  {
+    "event": "click",
+    "selector": "#layoutTabButtonId",
+    "action": "showLayoutTabAction"
   },
   {
     "event": "click",
