@@ -1,0 +1,176 @@
+{
+  "technology": "hono",
+  "endpoints": {
+    "consume": {
+      "sendInput": {
+        "type": "ExpressionStatement",
+        "expression": {
+          "type": "CallExpression",
+          "callee": {
+            "type": "MemberExpression",
+            "computed": false,
+            "object": {
+              "type": "Identifier",
+              "name": "app"
+            },
+            "property": {
+              "type": "Identifier",
+              "name": "route"
+            }
+          },
+          "arguments": [
+            {
+              "type": "Literal",
+              "value": "__ROUTE_PATH__",
+              "raw": "\"__ROUTE_PATH__\""
+            },
+            {
+              "type": "CallExpression",
+              "callee": {
+                "type": "Identifier",
+                "name": "__LOCAL_NAME__"
+              },
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "input"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "optional": false
+        }
+      }
+    },
+    "import": {
+      "sendInput": {
+        "type": "ImportDeclaration",
+        "specifiers": [
+          {
+            "type": "ImportDefaultSpecifier",
+            "local": {
+              "type": "Identifier",
+              "name": "__LOCAL_NAME__"
+            }
+          }
+        ],
+        "source": {
+          "type": "Literal",
+          "value": "__IMPORT_PATH__",
+          "raw": "\"__IMPORT_PATH__\""
+        }
+      }
+    }
+  },
+  "routes": {
+    "consume": {
+      "simple": {
+        "type": "ExpressionStatement",
+        "expression": {
+          "type": "CallExpression",
+          "callee": {
+            "type": "MemberExpression",
+            "computed": false,
+            "object": {
+              "type": "Identifier",
+              "name": "app"
+            },
+            "property": {
+              "type": "Identifier",
+              "name": "route"
+            }
+          },
+          "arguments": [
+            {
+              "type": "Literal",
+              "value": "__ROUTE_PATH__",
+              "raw": "\"__ROUTE_PATH__\""
+            },
+            {
+              "type": "Identifier",
+              "name": "__LOCAL_NAME__"
+            }
+          ],
+          "optional": false
+        }
+      },
+      "sendInput": {
+        "type": "ExpressionStatement",
+        "expression": {
+          "type": "CallExpression",
+          "callee": {
+            "type": "MemberExpression",
+            "computed": false,
+            "object": {
+              "type": "Identifier",
+              "name": "app"
+            },
+            "property": {
+              "type": "Identifier",
+              "name": "route"
+            }
+          },
+          "arguments": [
+            {
+              "type": "Literal",
+              "value": "__ROUTE_PATH__",
+              "raw": "\"__ROUTE_PATH__\""
+            },
+            {
+              "type": "CallExpression",
+              "callee": {
+                "type": "Identifier",
+                "name": "__LOCAL_NAME__"
+              },
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "input"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "optional": false
+        }
+      }
+    },
+    "import": {
+      "simple": {
+        "type": "ImportDeclaration",
+        "specifiers": [
+          {
+            "type": "ImportDefaultSpecifier",
+            "local": {
+              "type": "Identifier",
+              "name": "__LOCAL_NAME__"
+            }
+          }
+        ],
+        "source": {
+          "type": "Literal",
+          "value": "__IMPORT_PATH__",
+          "raw": "\"__IMPORT_PATH__\""
+        }
+      },
+      "sendInput": {
+        "type": "ImportDeclaration",
+        "specifiers": [
+          {
+            "type": "ImportDefaultSpecifier",
+            "local": {
+              "type": "Identifier",
+              "name": "__LOCAL_NAME__"
+            }
+          }
+        ],
+        "source": {
+          "type": "Literal",
+          "value": "__IMPORT_PATH__",
+          "raw": "\"__IMPORT_PATH__\""
+        }
+      }
+    }
+  }
+}

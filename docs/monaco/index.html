@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>templates-app-js · Monaco Studio</title>
+    <style>
+        body {
+            font: 16px/1.65 system-ui;
+            margin: 0;
+            color: #172334
+        }
+
+        header,
+        main,
+        footer {
+            max-width: 1060px;
+            margin: auto;
+            padding: 22px
+        }
+
+        header,
+        footer {
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        footer {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            color: #607084
+        }
+
+        a {
+            color: #1769d2;
+            text-decoration: none
+        }
+
+        main {
+            padding-top: 55px;
+            padding-bottom: 65px
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.1
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            background: #f5f8fc
+        }
+
+        .button {
+            display: inline-block;
+            background: #1769d2;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 9px;
+            margin: 8px 8px 0 0
+        }
+    </style>
+</head>
+
+<body>
+    <header><b>templates-app-js</b> · <a href="../index.html">Documentation</a> · <a href="../json/v1/index.json">JSON
+            bundle</a></header>
+    <main><small>KESHAVSOFT · HONO · ESTREE</small>
+        <h1>Explore app templates in Monaco.</h1>
+        <p>The application entry point, with simple and sendInput variants. This studio carries forward the
+            highest-version Monaco editor from the original repository.</p>
+        <section class="card">
+            <h2>Complete Hono app.js ASTs</h2>
+            <p>Inspect the source AST and use the editor's build and copy controls.</p><a class="button"
+                href="./ast/">Open AST Studio</a><a class="button" href="./json/">Open JSON Viewer</a><a class="button" href="../json/v1/index.json">View JSON bundle</a>
+        </section>
+    </main>
+    <footer>Part of the KeshavSoft JSON API Builder ecosystem.</footer>
+</body>
+
+</html>
