@@ -2,7 +2,7 @@ import editors from "./editors/index.js";
 import addListeners from "./addListeners/index.js";
 import actions from "./addListeners/actions.js";
 
-import snippetsJson from "https://keshavsoft.github.io/json-api-builder-input-snippets-app-js/json/v1/snippets.json" with { type: "json" };
+import snippetsJson from "https://keshavsoft.github.io/json-api-builder-input-snippets-app-js/json/v2/snippets.json" with { type: "json" };
 
 const createState = () => ({
     folderName: "api",
