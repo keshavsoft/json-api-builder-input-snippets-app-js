@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-input-snippets-app-js",
-  "version": "1.1.1",
+  "version": "1.2.1",
   "description": "Complete Hono app.js ASTs for KeshavSoft JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",
